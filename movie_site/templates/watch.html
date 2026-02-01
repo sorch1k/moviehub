@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>{{ movie.title }}</title>
+<style>
+body {
+    background:#0f0f0f;
+    color:#fff;
+    font-family:Arial;
+}
+a { color:#4da6ff; margin-right:15px; }
+.video {
+    margin:20px 0;
+}
+</style>
+</head>
+<body>
+
+<a href="/">← Назад</a>
+
+<h1>{{ movie.title }}</h1>
+<p><b>Жанр:</b> {{ movie.genre }}</p>
+<p><b>Год:</b> {{ movie.year }}</p>
+
+<p>{{ movie.description }}</p>
+
+{% if movie.trailer_youtube_id %}
+<div class="video">
+<iframe width="800" height="450"
+src="https://www.youtube.com/embed/{{ movie.trailer_youtube_id }}"
+frameborder="0" allowfullscreen>
+</iframe>
+</div>
+{% endif %}
+
+<h3>Где посмотреть:</h3>
+
+{% if movie.kinopoisk_url %}
+<a href="{{ movie.kinopoisk_url }}" target="_blank">▶️ Kinopoisk</a>
+{% endif %}
+
+{% if movie.okko_url %}
+<a href="{{ movie.okko_url }}" target="_blank">▶️ Okko</a>
+{% endif %}
+
+{% if movie.ivi_url %}
+<a href="{{ movie.ivi_url }}" target="_blank">▶️ IVI</a>
+{% endif %}
+
+</body>
+</html>
